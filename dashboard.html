@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilentCode — Ward Command Center</title>
+    <style>
+        :root {
+            --bg-color: #0a0b10;
+            --card-bg: #161821;
+            --text-primary: #e0e0e0;
+            --accent-red: #ff4d4d;
+            --accent-green: #4dff88;
+            --accent-orange: #ffa333;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--accent-red);
+            letter-spacing: 1px;
+        }
+
+        .status-badge {
+            background: rgba(77, 255, 136, 0.1);
+            color: var(--accent-green);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid var(--accent-green);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .patient-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2d3e;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .patient-card:hover {
+            transform: translateY(-5px);
+            border-color: #444;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .bed-number {
+            font-size: 14px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .patient-name {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .risk-score {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .risk-high { color: var(--accent-red); }
+        .risk-med { color: var(--accent-orange); }
+        .risk-low { color: var(--accent-green); }
+
+        .vitals-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .vital-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .vital-label { color: #888; font-size: 12px; }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(255, 77, 77, 0.1);
+            border-left: 3px solid var(--accent-red);
+            font-size: 13px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">SILENTCODE / WARD 4B</div>
+        <div class="status-badge">● LIVE HIS SYNC ACTIVE</div>
+    </header>
+
+    <div class="grid">
+        <!-- Patient 1: High Risk -->
+        <div class="patient-card">
+            <div class="card-header">
+                <span class="bed-number">Bed 07</span>
+                <span class="status-badge" style="border-color: var(--accent-red); color: var(--accent-red); background: transparent;">CRITICAL</span>
+            </div>
+            <div class="patient-name">P-8829 (M, 64)</div>
+            <div class="risk-score risk-high">0.78</div>
+            <div class="vitals-summary">
+                <div class="vital-item">
+                    <div class="vital-label">HR</div>
+                    <div>102 <small>bpm</small> <span style="color: var(--accent-red)">↑15</span></div>
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">SpO2</div>
+                    <div>93 <small>%</small> <span style="color: var(--accent-red)">↓4</span></div>
+                </div>
+            </div>
+            <div class="alert-box">
+                <b>AI Narrative:</b> Respiratory rate climbing with concurrent hypoxia and tachycardia. Suggests early decompensation. Attend Bed 7 for assessment.
+            </div>
+        </div>
+
+        <!-- Patient 2: Stable -->
+        <div class="patient-card">
+            <div class="card-header">
+                <span class="bed-number">Bed 12</span>
+            </div>
+            <div class="patient-name">P-1102 (F, 45)</div>
+            <div class="risk-score risk-low">0.12</div>
+            <div class="vitals-summary">
+                <div class="vital-item">
+                    <div class="vital-label">HR</div>
+                    <div>72 <small>bpm</small></div>
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">SpO2</div>
+                    <div>98 <small>%</small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient 3: Rising Risk -->
+        <div class="patient-card">
+            <div class="card-header">
+                <span class="bed-number">Bed 03</span>
+            </div>
+            <div class="patient-name">P-4491 (M, 72)</div>
+            <div class="risk-score risk-med">0.45</div>
+            <div class="vitals-summary">
+                <div class="vital-item">
+                    <div class="vital-label">HR</div>
+                    <div>88 <small>bpm</small> <span style="color: var(--accent-orange)">↑8</span></div>
+                </div>
+                <div class="vital-item">
+                    <div class="vital-label">SpO2</div>
+                    <div>96 <small>%</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

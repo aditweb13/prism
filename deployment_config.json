@@ -1,0 +1,25 @@
+{
+    "deployment_id": "SC-2026-PILOT-01",
+    "hospital_name": "RVCE Memorial Hospital",
+    "wards": [
+        {
+            "id": "WARD-4B",
+            "name": "General Surgical Ward",
+            "capacity": 20,
+            "fhir_endpoint": "https://his.rvce.edu.in/fhir/v4",
+            "nurse_station_ip": "10.1.4.102",
+            "active": true
+        },
+        {
+            "id": "WARD-2C",
+            "name": "Medical Assessment Unit",
+            "capacity": 15,
+            "fhir_endpoint": "https://his.rvce.edu.in/fhir/v4",
+            "nurse_station_ip": "10.1.2.55",
+            "active": true
+        }
+    ],
+    "staff_notified": true,
+    "it_approval_status": "GRANTED",
+    "deployment_date": "2026-05-06"
+}

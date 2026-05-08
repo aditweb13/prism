@@ -1,0 +1,25 @@
+{
+    "platform": "SilentCode-Cloud-v1",
+    "region": "ap-south-1",
+    "tenants": [
+        {
+            "tenant_id": "HOSP-RVCE",
+            "name": "RVCE Memorial Hospital",
+            "active_wards": ["WARD-4B", "WARD-2C", "WARD-1A"],
+            "data_residency": "India",
+            "federated_group": "tier-1-hospitals"
+        },
+        {
+            "tenant_id": "HOSP-MIT",
+            "name": "MIT Medical Center",
+            "active_wards": ["ICU-ALPHA", "CCU-1"],
+            "data_residency": "USA",
+            "federated_group": "tier-1-hospitals"
+        }
+    ],
+    "aggregator_endpoint": "https://fl-aggregator.silentcode.ai",
+    "versioning": {
+        "global_model_v": "2.4.1",
+        "last_aggregation": "2026-05-06T12:00:00Z"
+    }
+}
